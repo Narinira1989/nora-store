@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="NORA creates considered essentials in natural fabrics, made to be worn for years." />
+  <title>NORA — Considered essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">NORA</a>
+
+      <nav class="nav" id="nav">
+        <a href="#catalog" class="nav__link">Collection</a>
+        <a href="#about" class="nav__link">Our story</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-btn" id="cartOpenBtn" aria-label="Shopping bag, 0 items">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 8.5h14l1 12H4l1-12Z" />
+            <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+          </svg>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="hero__image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true" fetchpriority="high" />
+    <div class="hero__overlay"></div>
+    <div class="container hero__content reveal">
+      <p class="hero__eyebrow">The new season · 2027</p>
+      <h1 class="hero__title">Quiet luxury,<br />made for living.</h1>
+      <p class="hero__description">Thoughtful pieces. Natural materials. A wardrobe that feels like you.</p>
+      <a href="#catalog" class="btn btn--light">Explore the collection</a>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow">A considered wardrobe</p>
+        <h2>Pieces to keep</h2>
+        <p>Natural textures, considered lines, and enduring silhouettes. Made to be worn on repeat.</p>
+      </div>
+
+      <div class="catalog-grid">
+        <!-- Product 1 -->
+        <article class="product-card reveal" data-id="1" data-name="Wool coat" data-price="240">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80" alt="Model wearing a tailored wool coat" loading="lazy" />
+            <button class="btn-add" data-add-to-cart>Add to bag</button>
+          </div>
+          <div class="product-card__info">
+            <h3>Wool coat</h3>
+            <span>€240</span>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card reveal" data-id="2" data-name="Cashmere knit" data-price="165">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Soft cashmere knitwear" loading="lazy" />
+            <button class="btn-add" data-add-to-cart>Add to bag</button>
+          </div>
+          <div class="product-card__info">
+            <h3>Cashmere knit</h3>
+            <span>€165</span>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card reveal" data-id="3" data-name="Linen shirt" data-price="85">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=80" alt="Relaxed linen shirt" loading="lazy" />
+            <button class="btn-add" data-add-to-cart>Add to bag</button>
+          </div>
+          <div class="product-card__info">
+            <h3>Linen shirt</h3>
+            <span>€85</span>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card reveal" data-id="4" data-name="Classic trench" data-price="210">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Classic neutral trench coat" loading="lazy" />
+            <button class="btn-add" data-add-to-cart>Add to bag</button>
+          </div>
+          <div class="product-card__info">
+            <h3>Classic trench</h3>
+            <span>€210</span>
+          </div>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="product-card reveal" data-id="5" data-name="Everyday blazer" data-price="190">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&q=80" alt="Relaxed everyday blazer" loading="lazy" />
+            <button class="btn-add" data-add-to-cart>Add to bag</button>
+          </div>
+          <div class="product-card__info">
+            <h3>Everyday blazer</h3>
+            <span>€190</span>
+          </div>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="product-card reveal" data-id="6" data-name="Knit dress" data-price="145">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="A flowing knit dress" loading="lazy" />
+            <button class="btn-add" data-add-to-cart>Add to bag</button>
+          </div>
+          <div class="product-card__info">
+            <h3>Knit dress</h3>
+            <span>€145</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section section--soft" id="about">
+    <div class="container about-grid">
+      <div class="about-grid__img reveal">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Timeless pieces in natural fabrics" loading="lazy" />
+      </div>
+      <div class="about-grid__text reveal">
+        <p class="section__eyebrow">The NORA point of view</p>
+        <h2>Less, but more considered.</h2>
+        <p>We make clothes that feel right today and stay relevant beyond the season. Each piece is produced in small runs using natural wool, linen, and organic cotton.</p>
+        <p>Thoughtful cuts, tactile fabrics, and care in every detail — so getting dressed feels effortless, every day.</p>
+        <a href="#contact" class="text-link">Get to know us <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form (Netlify Forms) -->
+  <section class="section" id="contact">
+    <div class="container contact-wrap reveal">
+      <div class="section__head">
+        <p class="section__eyebrow">Here to help</p>
+        <h2>Let’s talk.</h2>
+        <p>Questions about fit, fabric, or delivery? Leave us a note and our team will be in touch within one business day.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
+          <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required />
+        </div>
+        <textarea name="message" rows="4" placeholder="How can we help?" aria-label="Your message" required></textarea>
+        <button type="submit" class="btn btn--dark">Send a message</button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="logo">NORA</p>
+      <p class="footer__copy">© 2027 NORA Studio. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+    <div class="cart-drawer__head">
+      <div>
+        <p class="section__eyebrow">Your selection</p>
+        <h3 id="cartTitle">Shopping bag</h3>
+      </div>
+      <button class="cart-close" id="cartCloseBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="cart-drawer__items" id="cartItems">
+      <p class="cart-empty">Your bag is currently empty.</p>
+    </div>
+
+    <div class="cart-drawer__foot">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartTotal">€0</strong>
+      </div>
+      <button class="btn btn--dark btn--full" id="checkoutBtn">Continue to checkout</button>
+      <p class="checkout-note" id="checkoutNote" aria-live="polite"></p>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
