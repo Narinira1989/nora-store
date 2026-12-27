@@ -211,6 +211,152 @@
     </div>
   </aside>
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+  <script>
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/44e9b0bc-b7bb-4169-8598-fc6600e56b63/config")
+      .then((res) => res.json())
+      .then(({ webchat }) =>
+        VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "44e9b0bc-b7bb-4169-8598-fc6600e56b63" })
+      );
+  </script>
+
+  <!-- Перетаскивание иконки чата + открытие окна всегда внизу справа -->
+    <style>
+    /* Открытое окно чата прижимаем строго в правый нижний угол */
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open {
+      position: fixed !important;
+      bottom: 20px !important;
+      right: 20px !important;
+      top: auto !important;
+      left: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      max-height: none !important;
+      z-index: 999999 !important;
+      transform: none !important;
+    }
+
+    /* Прячем круглую кнопку, пока чат открыт — тогда окно опустится в самый низ */
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-launcher,
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-toggle,
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-fab,
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open > button {
+      display: none !important;
+    }
+
+    /* Убираем лишние отступы снизу у внутреннего окна чата */
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-shell,
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-window,
+    div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-panel {
+      bottom: 0 !important;
+      right: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Когда чат ЗАКРЫТ — иконку можно свободно перетаскивать */
+    div.vdk-edge.vdk-edge-mode-bubble:not(.vdk-edge-open) {
+      cursor: grab !important;
+      touch-action: none;
+    }
+    div.vdk-edge.vdk-edge-mode-bubble:not(.vdk-edge-open):active {
+      cursor: grabbing !important;
+    }
+  </style>
+
+  <script>
+    (function () {
+      let isDown = false;
+      let hasMoved = false;
+      let startX = 0, startY = 0;
+      let offsetX = 0, offsetY = 0;
+      let activeBubble = null;
+      // Запоминаем позицию, куда пользователь перетащил иконку
+      let savedPos = null;
+
+      function applySavedPos(el) {
+        if (!el) return;
+        if (el.classList.contains('vdk-edge-open')) {
+          // Если чат открыт — сбрасываем инлайн-координаты, чтобы сработал CSS (внизу справа)
+          el.style.removeProperty('left');
+          el.style.removeProperty('top');
+          el.style.removeProperty('bottom');
+          el.style.removeProperty('right');
+        } else if (savedPos) {
+          // Если чат закрыт — возвращаем иконку туда, куда её перетащили
+          el.style.setProperty('bottom', 'auto', 'important');
+          el.style.setProperty('right', 'auto', 'important');
+          el.style.setProperty('left', savedPos.left + 'px', 'important');
+          el.style.setProperty('top', savedPos.top + 'px', 'important');
+        }
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        const bubble = e.target.closest('div.vdk-edge.vdk-edge-mode-bubble:not(.vdk-edge-open)');
+        if (!bubble) return;
+
+        const rect = bubble.getBoundingClientRect();
+        isDown = true;
+        hasMoved = false;
+        activeBubble = bubble;
+        startX = e.clientX;
+        startY = e.clientY;
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+      }, true);
+
+      document.addEventListener('pointermove', (e) => {
+        if (!isDown || !activeBubble) return;
+
+        // Считаем перетаскиванием, только если сдвинули мышь больше чем на 5px
+        if (Math.abs(e.clientX - startX) > 5 || Math.abs(e.clientY - startY) > 5) {
+          hasMoved = true;
+        }
+        if (!hasMoved) return;
+
+        const left = e.clientX - offsetX;
+        const top = e.clientY - offsetY;
+        savedPos = { left, top };
+
+        activeBubble.style.setProperty('bottom', 'auto', 'important');
+        activeBubble.style.setProperty('right', 'auto', 'important');
+        activeBubble.style.setProperty('left', left + 'px', 'important');
+        activeBubble.style.setProperty('top', top + 'px', 'important');
+      }, true);
+
+      document.addEventListener('pointerup', () => {
+        isDown = false;
+        activeBubble = null;
+      }, true);
+
+      // Если мы просто перетаскивали иконку — блокируем случайное открытие чата при отпускании
+      document.addEventListener('click', (e) => {
+        if (hasMoved && e.target.closest('div.vdk-edge.vdk-edge-mode-bubble')) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasMoved = false;
+        }
+      }, true);
+
+      // Следим за открытием и закрытием чата, чтобы автоматически переключать позицию
+      const observer = new MutationObserver(() => {
+        const el = document.querySelector('div.vdk-edge.vdk-edge-mode-bubble');
+        if (el) applySavedPos(el);
+      });
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    })();
+  </script>
+
+
 </body>
 </html>
+
