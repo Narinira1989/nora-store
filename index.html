@@ -222,9 +222,8 @@
       );
   </script>
 
-  <!-- Перетаскивание иконки чата + открытие окна всегда внизу справа -->
     <style>
-    /* Открытое окно чата прижимаем строго в правый нижний угол */
+    /* Открытое окно чата прижимаем строго в правый нижний угол (десктоп) */
     div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open {
       position: fixed !important;
       bottom: 20px !important;
@@ -241,7 +240,7 @@
       transform: none !important;
     }
 
-    /* Прячем круглую кнопку, пока чат открыт — тогда окно опустится в самый низ */
+    /* Прячем круглую кнопку, пока чат открыт */
     div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-launcher,
     div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-toggle,
     div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-fab,
@@ -266,7 +265,34 @@
     div.vdk-edge.vdk-edge-mode-bubble:not(.vdk-edge-open):active {
       cursor: grabbing !important;
     }
+
+    /* Адаптация для ВСЕХ мобильных телефонов */
+    @media (max-width: 768px) {
+      div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open {
+        right: 12px !important;
+        left: 12px !important;
+        bottom: max(12px, env(safe-area-inset-bottom, 12px)) !important;
+        width: auto !important;
+        max-width: 390px !important;
+        margin-left: auto !important;
+      }
+
+      div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-shell,
+      div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-window,
+      div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open .vdk-edge-panel,
+      div.vdk-edge.vdk-edge-mode-bubble.vdk-edge-open iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 68vh !important;
+        height: 68dvh !important;
+        max-height: 560px !important;
+        border-radius: 16px !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important;
+        overflow: hidden !important;
+      }
+    }
   </style>
+
 
   <script>
     (function () {
